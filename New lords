@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lord of Wraps</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:black;
+color:white;
+}
+
+.hero{
+background:black;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.menu{
+padding:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button{
+background:#e4002b;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+background:white;
+padding:30px;
+margin:20px;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Lord of Wraps</h2>
+
+<div>
+Cart: <span id="cartCount">0</span>
+</div>
+
+</nav>
+
+
+<div class="hero">
+
+<h1>Fresh Shawarma. Bold Flavours.</h1>
+
+<p>Authentic wraps made fresh every day</p>
+
+</div>
+
+
+<div class="menu" id="menu"></div>
+
+
+<div class="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3>Checkout</h3>
+
+<input placeholder="Name">
+<input placeholder="Phone">
+<input placeholder="Delivery Address">
+
+<br><br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+
+<script>
+
+const menu=[
+
+{name:"Chicken Shawarma",price:12},
+{name:"Mexican Wrap",price:14},
+{name:"Zinger Wrap",price:15},
+{name:"Loaded Fries",price:10}
+
+]
+
+let cart=[]
+
+function renderMenu(){
+
+const menuDiv=document.getElementById("menu")
+
+menu.forEach((item,index)=>{
+
+menuDiv.innerHTML+=`
+
+<div class="card">
+
+<h3>${item.name}</h3>
+
+<p>AED ${item.price}</p>
+
+<button onclick="addToCart(${index})">
+
+Add to Cart
+
+</button>
+
+</div>
+
+`
+
+})
+
+}
+
+function addToCart(index){
+
+cart.push(menu[index])
+
+updateCart()
+
+}
+
+function updateCart(){
+
+document.getElementById("cartCount").innerText=cart.length
+
+const cartItems=document.getElementById("cartItems")
+
+cartItems.innerHTML=""
+
+cart.forEach(item=>{
+
+cartItems.innerHTML+=`
+<p>${item.name} - AED ${item.price}</p>
+`
+
+})
+
+}
+
+function placeOrder(){
+
+alert("Order placed! (Demo version)")
+
+}
+
+renderMenu()
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Lord of Wraps</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:black;
+color:white;
+}
+
+.hero{
+background:black;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.menu{
+padding:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button{
+background:#e4002b;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+background:white;
+padding:30px;
+margin:20px;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Lord of Wraps</h2>
+
+<div>
+Cart: <span id="cartCount">0</span>
+</div>
+
+</nav>
+
+
+<div class="hero">
+
+<h1>Fresh Shawarma. Bold Flavours.</h1>
+
+<p>Authentic wraps made fresh every day</p>
+
+</div>
+
+
+<div class="menu" id="menu"></div>
+
+
+<div class="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3>Checkout</h3>
+
+<input placeholder="Name">
+<input placeholder="Phone">
+<input placeholder="Delivery Address">
+
+<br><br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+
+<script>
+
+const menu=[
+
+{name:"Chicken Shawarma",price:12},
+{name:"Mexican Wrap",price:14},
+{name:"Zinger Wrap",price:15},
+{name:"Loaded Fries",price:10}
+
+]
+
+let cart=[]
+
+function renderMenu(){
+
+const menuDiv=document.getElementById("menu")
+
+menu.forEach((item,index)=>{
+
+menuDiv.innerHTML+=`
+
+<div class="card">
+
+<h3>${item.name}</h3>
+
+<p>AED ${item.price}</p>
+
+<button onclick="addToCart(${index})">
+
+Add to Cart
+
+</button>
+
+</div>
+
+`
+
+})
+
+}
+
+function addToCart(index){
+
+cart.push(menu[index])
+
+updateCart()
+
+}
+
+function updateCart(){
+
+document.getElementById("cartCount").innerText=cart.length
+
+const cartItems=document.getElementById("cartItems")
+
+cartItems.innerHTML=""
+
+cart.forEach(item=>{
+
+cartItems.innerHTML+=`
+<p>${item.name} - AED ${item.price}</p>
+`
+
+})
+
+}
+
+function placeOrder(){
+
+alert("Order placed! (Demo version)")
+
+}
+
+renderMenu()
+
+</script>
+
+</body>
+</html>
